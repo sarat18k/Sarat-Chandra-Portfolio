@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05070b" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme')
+          if (t === 'light') document.documentElement.classList.remove('dark')
+          else document.documentElement.classList.add('dark')
+        } catch (e) {}
+      })()
+    </script>
+    <meta
+      name="description"
+      content="Kasturi Sarat Chandra Sharma — AI Engineer building production-grade LLM, Agentic AI, and RAG systems. GenAI, LangChain, LangGraph, FastAPI, AWS."
+    />
+    <meta name="author" content="Kasturi Sarat Chandra Sharma" />
+    <meta name="keywords" content="AI Engineer, GenAI, LangGraph, RAG, multi-agent systems, FastAPI, Hyderabad" />
+    <meta property="og:title" content="Sarat Chandra Sharma | AI Engineer" />
+    <meta
+      property="og:description"
+      content="AI Engineer building next-gen autonomous AI systems — multi-agent workflows, RAG, and production APIs."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sarat Chandra Sharma | AI Engineer" />
+    <meta
+      name="twitter:description"
+      content="AI Engineer building next-gen autonomous AI systems — multi-agent workflows, RAG, and production APIs."
+    />
+    <meta name="twitter:image" content="/og.svg" />
+    <title>Sarat Chandra Sharma | AI Engineer @ iSpace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
