@@ -1,6 +1,6 @@
 # Sarat Kasturi — Portfolio
 
-React + Vite + Tailwind portfolio inspired by [nithinsportfolio.netlify.app](https://nithinsportfolio.netlify.app).
+Personal AI Engineer portfolio built with React, Vite, and Tailwind.
 
 ## Run
 
@@ -9,12 +9,11 @@ npm install
 npm run dev
 ```
 
-## Customize before publishing
+## Customize
 
 1. Edit **`src/data.js`** — name, bio, experience, education, projects, contact, social links.
-2. Replace **`public/resume.pdf`** with your real resume (keep the filename).
-3. Optional: set `formspreeEndpoint` in `data.js` for in-browser form submissions (otherwise mailto is used).
-4. Swap project preview placeholders with screenshots when ready (`Projects.jsx` has a comment showing where).
+2. Replace **`public/resume.pdf`** with your resume (keep the filename).
+3. Contact form delivers to `contactEmail` in `data.js` via FormSubmit (confirm once by email).
 
 ## Build
 
@@ -22,3 +21,10 @@ npm run dev
 npm run build
 npm run preview
 ```
+
+## Deploy (Netlify)
+
+Build command: `npm run build`  
+Publish directory: `dist`  
+
+Config is in `netlify.toml`.
