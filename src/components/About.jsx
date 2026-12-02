@@ -1,6 +1,16 @@
 import { motion } from 'framer-motion'
-import { certifications, profile, skillGroups } from '../data'
+import { certificationGroups, profile, skillGroups, volunteering } from '../data'
 import SectionHeading from './SectionHeading'
+
+const chipContainer = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.025 } },
+}
+
+const chipItem = {
+  hidden: { opacity: 0, y: 8, scale: 0.95 },
+  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.3, ease: 'easeOut' } },
+}
 
 export default function About() {
   const aboutParagraphs = Array.isArray(profile.about) ? profile.about : [profile.about]
@@ -19,7 +29,7 @@ export default function About() {
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="glass-strong rounded-3xl p-3 max-w-[220px] mx-auto lg:mx-0 w-full"
+            className="glass-strong rounded-3xl p-3 max-w-[220px] mx-auto lg:mx-0 w-full shine-border"
           >
             <img
               src={profile.photo}
@@ -70,16 +80,23 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: gi * 0.08 }}
-              className="glass rounded-3xl p-5"
+              className="glass rounded-3xl p-5 shine-border"
             >
               <h3 className="font-display text-lg font-semibold text-ink mb-4">{group.title}</h3>
-              <div className="flex flex-wrap gap-2">
+              <motion.ul
+                className="grid grid-cols-2 gap-x-3 gap-y-2"
+                variants={chipContainer}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true }}
+              >
                 {group.items.map((item) => (
-                  <span key={item} className="chip">
-                    {item}
-                  </span>
+                  <motion.li key={item} variants={chipItem} className="skill-row">
+                    <span className="skill-dot" aria-hidden />
+                    <span>{item}</span>
+                  </motion.li>
                 ))}
-              </div>
+              </motion.ul>
             </motion.div>
           ))}
         </div>
@@ -88,14 +105,45 @@ export default function About() {
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-8 glass rounded-3xl p-5 md:p-6"
+          className="mt-8 glass-strong rounded-3xl p-5 md:p-6 shine-border"
         >
-          <h3 className="font-display text-lg font-semibold text-ink mb-4">Certifications</h3>
-          <div className="flex flex-wrap gap-2">
-            {certifications.map((cert) => (
-              <span key={cert} className="chip text-accent">
-                {cert}
-              </span>
+          <h3 className="font-display text-lg font-semibold text-ink mb-5">Certifications</h3>
+          <div className="grid gap-5 md:grid-cols-3">
+            {certificationGroups.map((group) => (
+              <div key={group.title}>
+                <p className="text-[11px] uppercase tracking-wider text-accent font-semibold mb-3">
+                  {group.title}
+                </p>
+                <ul className="space-y-2">
+                  {group.items.map((cert) => (
+                    <li key={cert} className="text-sm text-muted leading-snug pl-3 border-l border-cyan-500/25">
+                      {cert}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-6 glass rounded-3xl p-5 md:p-6 shine-border"
+        >
+          <h3 className="font-display text-lg font-semibold text-ink mb-4">
+            Volunteering & college clubs
+          </h3>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {volunteering.map((item) => (
+              <article key={`${item.organization}-${item.role}`} className="rounded-2xl p-4 meta-panel">
+                <p className="font-display font-semibold text-ink">{item.role}</p>
+                <p className="mt-1 text-accent text-sm font-medium">
+                  {item.organization} · {item.school}
+                </p>
+                <p className="mt-2 text-sm text-muted leading-relaxed">{item.detail}</p>
+              </article>
             ))}
           </div>
         </motion.div>

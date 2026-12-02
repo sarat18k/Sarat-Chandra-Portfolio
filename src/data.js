@@ -13,6 +13,7 @@ export const profile = {
   ],
   openTo:
     'Open to GenAI / AI Engineer roles — Hyderabad or remote. Happy to talk multi-agent systems, RAG, and production LLM products.',
+  specialties: ['AI Engineer', 'Software Engineer', 'Vibe Coder'],
   photo: '/img/me.jpg',
   email: 'saratcsk18@gmail.com',
   phone: '+91 9398599665',
@@ -49,6 +50,24 @@ export const navLinks = [
   { id: 'contact', label: 'Contact' },
 ]
 
+/** Curated strip — keeps the marquee readable (full list stays in About). */
+export const skillHighlights = [
+  'Python',
+  'LangGraph',
+  'LangChain',
+  'RAG',
+  'FastAPI',
+  'React',
+  'AWS Bedrock',
+  'Playwright',
+  'PostgreSQL',
+  'Multi-Agent Systems',
+  'Docker',
+  'TypeScript',
+  'Ollama',
+  'MCP',
+]
+
 export const skillGroups = [
   {
     title: 'AI / LLM / GenAI',
@@ -60,7 +79,11 @@ export const skillGroups = [
       'Agno',
       'Multi-Agent Systems',
       'RAG',
-      'Prompt & Context Engineering',
+      'Context Engineering',
+      'Prompt Engineering',
+      'AI Workflow Automation',
+      'AI App Integration',
+      'AI Evals Loops',
       'Tool / Function Calling',
       'OpenAI',
       'Azure OpenAI',
@@ -197,12 +220,49 @@ export const education = [
   },
 ]
 
-export const certifications = [
-  'Building with the Claude API (Anthropic Academy)',
-  'Introduction to Model Context Protocol (Anthropic Academy)',
-  'MCP: Advanced Topics (Anthropic Academy)',
-  'Python for Data Science (IBM)',
-  'Machine Learning via Autonomous DB (Oracle)',
+export const certificationGroups = [
+  {
+    title: 'Anthropic',
+    items: [
+      'Building with the Claude API',
+      'Claude Code in Action',
+      'AI Fluency: Framework & Foundations',
+      'Introduction to Model Context Protocol',
+      'MCP: Advanced Topics',
+      'Introduction to Agent Skills',
+    ],
+  },
+  {
+    title: 'Data & analytics',
+    items: [
+      'Python for Data Science (IBM)',
+      'Data Analysis with Python (freeCodeCamp)',
+      'Python (Kaggle Learn)',
+      'Foundations: Data, Data, Everywhere (Google · Coursera)',
+      'Google Analytics 4 (Google)',
+      'Introduction to Data Analysis Using Microsoft Excel (Coursera)',
+      'Data Visualization: Empowering Business with Effective Insights (Tata · Forage)',
+    ],
+  },
+  {
+    title: 'Oracle',
+    items: ['Oracle Machine Learning using Autonomous Database Certified Associate'],
+  },
+]
+
+export const volunteering = [
+  {
+    role: 'Public Relations Head',
+    organization: 'IoT Club',
+    school: 'VIT-AP',
+    detail: 'Campus IoT community — outreach, events, and member engagement.',
+  },
+  {
+    role: 'Core Member',
+    organization: 'SEDS Club',
+    school: 'VIT-AP',
+    detail: 'Students for the Exploration and Development of Space — club initiatives and programs.',
+  },
 ]
 
 export const projects = [

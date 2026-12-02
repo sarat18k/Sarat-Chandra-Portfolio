@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import { HiOutlineMenu, HiOutlineX } from 'react-icons/hi'
 import { MdOutlineDarkMode, MdOutlineLightMode } from 'react-icons/md'
 import { navLinks, profile } from '../data'
@@ -48,13 +49,20 @@ export default function Navbar({ active }) {
               key={link.id}
               type="button"
               onClick={() => scrollTo(link.id)}
-              className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`relative px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
                 active === link.id
-                  ? 'bg-cyan-500/15 text-accent border border-cyan-500/30'
+                  ? 'text-accent'
                   : 'text-muted hover:text-ink hover:bg-black/5 dark:hover:bg-white/5'
               }`}
             >
-              {link.label}
+              {active === link.id ? (
+                <motion.span
+                  layoutId="nav-pill"
+                  className="absolute inset-0 rounded-lg bg-cyan-500/15 border border-cyan-500/30"
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                />
+              ) : null}
+              <span className="relative z-10">{link.label}</span>
             </button>
           ))}
           <button

@@ -98,10 +98,10 @@ export default function Projects() {
           {rest.map((project, i) => (
             <motion.article
               key={project.title}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.04 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.35, delay: Math.min(i * 0.03, 0.15) }}
               className="glass rounded-3xl p-5 sm:p-6 hover:-translate-y-0.5 transition-transform duration-300 flex flex-col"
             >
               <div
@@ -154,43 +154,60 @@ function MetaRow({ project, compact = false }) {
   const hasGithub = project.githubUrl && project.githubUrl !== '#'
 
   return (
-    <div className={`flex flex-wrap items-center gap-2 ${compact ? 'mt-4' : 'mt-5'}`}>
+    <div className={`flex flex-wrap items-stretch gap-2 ${compact ? 'mt-4' : 'mt-5'}`}>
       {project.metrics?.map((m) => (
-        <div
-          key={m.label}
-          className="rounded-xl px-3 py-2"
-          style={{ border: '1px solid var(--glass-border)', background: 'var(--chip-bg)' }}
-        >
-          <p className="text-sm font-bold text-accent leading-none">{m.value}</p>
-          <p className="text-[11px] text-faint mt-1">{m.label}</p>
-        </div>
+        <MetricPill key={m.label} value={m.value} label={m.label} />
       ))}
       {hasGithub ? (
-        <a
+        <MetricPill
+          value="Repo"
+          label="GitHub"
           href={project.githubUrl}
-          target="_blank"
-          rel="noreferrer noopener"
-          aria-label={`${project.title} on GitHub`}
-          className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold text-ink-soft hover:text-accent transition-colors focus-ring"
-          style={{ border: '1px solid var(--glass-border)', background: 'var(--chip-bg)' }}
-        >
-          <FiGithub size={16} /> GitHub
-        </a>
+          icon={<FiGithub size={13} className="inline -mt-px mr-0.5" />}
+          ariaLabel={`${project.title} on GitHub`}
+        />
       ) : null}
       {hasLive ? (
-        <a
+        <MetricPill
+          value="Live"
+          label="Demo"
           href={project.liveUrl}
-          target="_blank"
-          rel="noreferrer noopener"
-          aria-label={`${project.title} live demo`}
-          className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold transition-colors focus-ring"
-          style={{ background: 'var(--accent)', color: '#041016' }}
-        >
-          <FiExternalLink size={15} /> Live
-        </a>
+          accent
+          ariaLabel={`${project.title} live demo`}
+        />
       ) : null}
     </div>
   )
+}
+
+function MetricPill({ value, label, href, icon, accent = false, ariaLabel }) {
+  const inner = (
+    <>
+      <p className="text-sm font-bold text-accent leading-none tabular-nums">
+        {icon}
+        {value}
+      </p>
+      <p className="text-[11px] text-faint mt-1">{label}</p>
+    </>
+  )
+
+  const className = `metric-pill${accent ? ' metric-pill-accent' : ''} focus-ring`
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noreferrer noopener"
+        aria-label={ariaLabel || label}
+        className={className}
+      >
+        {inner}
+      </a>
+    )
+  }
+
+  return <div className={className}>{inner}</div>
 }
 
 function ProjectModal({ project, onClose }) {
